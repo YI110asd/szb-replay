@@ -13,22 +13,27 @@
 
 ## 本地运行
 
-安装 Node.js 24，在终端执行以下命令。独立运行版使用 Node 内置模块，无需安装 npm 依赖。
+推荐使用 Node.js 24 和 npm。在终端执行以下命令。
 
 ```sh
 git clone https://github.com/YI110asd/szb-replay.git
 cd szb-replay
-npm test
+npm ci
+npm run dev
+```
+
+打开终端显示的地址（通常为 http://localhost:5173/）。按 Ctrl+C 停止。示例对局和对应卡图已随仓库提供。加载其他公开对局需要服务器能访问 api.sv-ai-arena.dev，其他卡图按需从游戏官网读取。
+
+## 构建与部署
+
+```sh
+npm run build
 npm start
 ```
 
-打开 [本地播放器](http://127.0.0.1:3000/)。按 Ctrl+C 停止。示例对局和对应卡图已随仓库提供。加载其他公开对局需要服务器能访问 api.sv-ai-arena.dev，其他卡图按需从游戏官网读取。
+第二条命令通过 Wrangler 在本机预览构建结果。源项目使用 Vinext 和 Cloudflare Workers。发布时需要同时部署服务端入口 dist/server/index.js 和 dist/client 下的静态资源，仅发布静态文件无法提供 /replay/:id 接口。
 
-## 部署
-
-在支持 Node.js 24 的主机上使用 `npm start`，将反向代理指向 `127.0.0.1:3000`。使用容器时，可用 `HOST=0.0.0.0 PORT=3000 npm start` 在容器内监听。对公网开放前请在网关配置 HTTPS 和请求频率限制。单独部署 public 到静态托管平台不会提供在线回放接口。
-
-GitHub 仓库与现有在线站点独立，向这里推送代码不会自动更新现有站点。仓库保留原应用页面和观战接口，使用轻量的 server.mjs 替代托管平台的专用启动环境。
+GitHub 仓库与现有在线站点独立。托管标识已在 .openai/hosting.json 中改为占位符。通过 Sites 发布新实例时使用自己的项目标识和授权。请勿提交本机凭据。框架配置和构建工具说明见 [README-starter.md](README-starter.md)。
 
 ## 项目结构
 
@@ -40,7 +45,8 @@ GitHub 仓库与现有在线站点独立，向这里推送代码不会自动更�
 | public/player.js | 示例回放、卡图映射、中文卡牌索引 |
 | public/cards、public/portraits | 示例卡图与纹章立绘 |
 | app/replay/[id]/route.ts | 校验 UUID 并请求 SV AiRENA 的公开观战接口 |
-| server.mjs | 本地静态资源与接口服务 |
+| worker/index.ts | Worker 入口 |
+| scripts、vite.config.ts | 构建及本地开发配置 |
 
 ## 数据与素材
 

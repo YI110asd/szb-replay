@@ -1,0 +1,19 @@
+#board .crestSlot{display:grid;place-items:center;line-height:normal!important;isolation:isolate;filter:drop-shadow(0 2px 3px #160a05a0)}
+.crestSlot::before,.crestSlot::after{content:"";position:absolute;inset:1px 6px;border-radius:50%;pointer-events:none}
+.crestSlot::before{background:radial-gradient(ellipse,#201d1a91,#0c0a09b5);border:2px solid #e2ca9a99;box-shadow:inset 0 0 0 2px #342a20a6}
+.crestSlot::after{background:center/100% 100% no-repeat url("/rim.svg");opacity:.62}
+.crestSlot.occupied::after{opacity:1}
+.crestSlot.occupied::before{background:linear-gradient(#ffefb7,#78513c 55%,#fcd785);border-color:#fff2c7}
+.crestFace{width:76%;height:84%;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:50%;background:radial-gradient(#5e536c,#211b27);font:700 25px serif;color:#ffe5ab}
+.crestFace img{position:absolute;max-width:none;pointer-events:none}
+.crestFace::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 5px 2px #1a0f15}
+.crestCount{position:absolute;z-index:2;bottom:-3px;right:1px;line-height:1;font:700 35px Georgia,serif;color:#cefffa;text-shadow:0 0 6px #2eebdf,1px 2px 2px #0c2028,-1px -1px 2px #04222c;-webkit-text-stroke:3px #103f48;paint-order:stroke fill}
+.faith .crestCount{color:#fff0b9;-webkit-text-stroke-color:#602b1d;text-shadow:0 0 5px #ce6a24,1px 2px 2px #361500}
+.crestSlot.fading{pointer-events:none}
+#crestDialog{width:min(94%,440px);text-align:center;background:linear-gradient(#192e37,#10151e);border:1px solid #e5c48d}
+#crestIcon{width:110px;height:100px;display:grid;place-items:center;margin:auto}
+#crestIcon .crestFace{outline:3px double #e1bd77}
+#crestTitle{font:700 19px serif;margin:6px auto}
+#crestOwner{font-size:12px;overflow-wrap:anywhere;color:#c3cbcf}
+#crestState{color:#9aefe0;font-size:17px;font-weight:700}
+#crestEffect{text-align:left;line-height:1.7;white-space:pre-line;background:#0a121b99;border-block:1px solid #d1b17970;padding:12px}
