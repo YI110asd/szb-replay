@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!cloud-run.mjs
+!public/
+!public/**
+!app/
+!app/replay/
+!app/replay/**
